@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>4 Letter Username Generator</title>
+    <style>
+        body {
+            background-color: #313338;
+            font-family: Arial, sans-serif;
+            color: white;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        #result {
+            font-size: 48px;
+            margin: 20px 0;
+            letter-spacing: 6px;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #5865F2;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #4752C4;
+        }
+
+        #history {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #b5bac1;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>4 Letter Username Generator</h1>
+
+    <div id="result">----</div>
+
+    <button onclick="generate()">Generate</button>
+    <button onclick="copyName()">Copy</button>
+
+    <div id="history"></div>
+
+    <script>
+        const letters = "abcdefghijklmnopqrstuvwxyz";
+
+        function generate() {
+            let username = "";
+            for (let i = 0; i < 4; i++) {
+                username += letters[Math.floor(Math.random() * letters.length)];
+            }
+
+            document.getElementById("result").innerText = username;
+
+            const history = document.getElementById("history");
+            history.innerHTML = username + " | " + history.innerHTML;
+        }
+
+        function copyName() {
+            const text = document.getElementById("result").innerText;
+            navigator.clipboard.writeText(text);
+            alert("Copied: " + text);
+        }
+    </script>
+
+</body>
+</html>
